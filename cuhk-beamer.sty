@@ -1,0 +1,205 @@
+% ===========================================================================
+%  cuhk-beamer.sty — CUHK Beamer Theme
+%  Based on the CUHK QE presentation template
+%  Colours: Purple (110,30,111) / Gold (231,170,34)
+% ===========================================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cuhk-beamer}[2026/04/28 CUHK Beamer Theme]
+
+% ---- Packages --------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{booktabs}
+\RequirePackage{appendixnumberbeamer}
+\usetikzlibrary{arrows.meta, positioning, decorations.pathreplacing}
+
+% ---- Colours ---------------------------------------------------------------
+\definecolor{cuhkpurple}{HTML}{6E1E6F}
+\definecolor{cuhkgold}{HTML}{E7AA22}
+\definecolor{purpledark}{HTML}{4A0E4F}
+\definecolor{graybg}{HTML}{F5F5F5}
+\definecolor{darktext}{HTML}{2D2D2D}
+\definecolor{lighttext}{HTML}{666666}
+
+% ---- Beamer Colour Theme ---------------------------------------------------
+\usetheme{default}
+
+\setbeamercolor{normal text}{fg=darktext, bg=white}
+\setbeamercolor{alerted text}{fg=cuhkgold}
+\setbeamercolor{example text}{fg=cuhkpurple}
+\setbeamercolor{structure}{fg=cuhkpurple}
+
+\setbeamercolor{palette primary}   {fg=white,    bg=cuhkpurple}
+\setbeamercolor{palette secondary} {fg=white,    bg=cuhkgold}
+\setbeamercolor{palette tertiary}  {fg=white,    bg=purpledark}
+
+\setbeamercolor{titlelike}{fg=cuhkpurple, bg=white}
+\setbeamercolor{title}       {fg=cuhkpurple}
+\setbeamercolor{subtitle}    {fg=purpledark}
+\setbeamercolor{author}      {fg=darktext}
+\setbeamercolor{institute}   {fg=lighttext}
+\setbeamercolor{date}        {fg=lighttext}
+
+\setbeamercolor{frametitle}{fg=cuhkpurple, bg=white}
+
+\setbeamercolor{block title}{fg=white, bg=cuhkpurple}
+\setbeamercolor{block body} {fg=darktext, bg=graybg}
+
+\setbeamercolor{block title example}{fg=white, bg=cuhkgold}
+\setbeamercolor{block body example} {fg=darktext, bg=graybg}
+
+\setbeamercolor{block title alerted}{fg=white, bg=purpledark}
+\setbeamercolor{block body alerted} {fg=darktext, bg=graybg}
+
+\setbeamercolor{itemize item}       {fg=cuhkgold}
+\setbeamercolor{itemize subitem}    {fg=cuhkpurple}
+\setbeamercolor{enumerate item}     {fg=cuhkpurple}
+\setbeamercolor{enumerate subitem}  {fg=cuhkpurple}
+\setbeamercolor{section in toc}     {fg=cuhkpurple}
+\setbeamercolor{subsection in toc}  {fg=darktext}
+
+\setbeamercolor{caption name}{fg=cuhkpurple}
+
+% ---- Fonts -----------------------------------------------------------------
+\setbeamerfont{title}        {size=\huge, series=\bfseries}
+\setbeamerfont{subtitle}     {size=\normalsize, series=\bfseries}
+\setbeamerfont{author}       {size=\normalsize}
+\setbeamerfont{institute}    {size=\small}
+\setbeamerfont{date}         {size=\small}
+\setbeamerfont{frametitle}   {size=\Large, series=\bfseries}
+\setbeamerfont{block title}  {size=\normalsize, series=\bfseries}
+\setbeamerfont{footnote}     {size=\tiny}
+\setbeamerfont{sectionpage}  {size=\LARGE, series=\bfseries}
+
+% ---- Remove Navigation ------------------------------------------------------
+\setbeamertemplate{navigation symbols}{}
+
+% ---- Headline: empty -------------------------------------------------------
+\setbeamertemplate{headline}{}
+
+% ---- Frametitle: compact left-aligned purple label + gold underline ----------
+\setbeamertemplate{frametitle}
+{%
+  \vspace{0.5cm}%
+  \begin{beamercolorbox}[wd=0.92\paperwidth, sep=0.1cm]{frametitle}%
+    \insertframetitle%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=0.91\paperwidth, ht=1.5pt]{palette secondary}%
+  \end{beamercolorbox}%
+}
+
+% ---- Footline: minimal page number -----------------------------------------
+\setbeamertemplate{footline}
+{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=2.5ex, dp=4ex, rightskip=0.7cm]{footline}%
+      \hfill\insertframenumber%
+    \end{beamercolorbox}%
+  }%
+}
+
+% ---- Rounded Blocks --------------------------------------------------------
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---- Title Page ------------------------------------------------------------
+\setbeamertemplate{title page}
+{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[cuhkpurple] (current page.north west) rectangle ([yshift=-0.38\paperheight] current page.north east);
+    % Logo (bottom-right)
+    \node[anchor=south east, inner sep=0]
+         at ([xshift=-0.5cm, yshift=0.5cm] current page.south east)
+         {\includegraphics[width=1.8cm]{cuhk.png}};
+  \end{tikzpicture}%
+
+  \vspace{-1.5\baselineskip}%
+
+  \begin{minipage}[b][0.30\paperheight]{\textwidth}
+    \vspace{\baselineskip}%
+    \begin{minipage}[c]{0.09\textwidth}
+      \includegraphics[width=1.4cm]{cuhk.png}%
+    \end{minipage}%
+    \begin{minipage}[c]{0.88\textwidth}
+      \hspace{0.2cm}%
+      {\color{white}\large\bfseries The Chinese University of Hong Kong}%
+    \end{minipage}
+
+    \vspace{1.4cm}%
+
+    {\usebeamerfont{title}\color{white}\inserttitle\par}%
+  \end{minipage}
+
+  \begin{minipage}[t][0.08\paperheight]{\textwidth}
+    {\usebeamerfont{subtitle}\color{white}\insertsubtitle\par}%
+  \end{minipage}
+
+  \vfill
+
+  \begin{center}
+    {\usebeamerfont{author}\insertauthor\par}%
+    \vspace{0.2cm}%
+    {\usebeamerfont{institute}\insertinstitute\par}%
+    \vspace{0.2cm}%
+    {\usebeamerfont{date}\insertdate\par}%
+  \end{center}
+
+  \vspace{0.3cm}%
+}
+
+% ---- Section Page (transition) ---------------------------------------------
+\AtBeginSection[]
+{%
+  {%
+    \setbeamertemplate{footline}{}%
+    \setbeamertemplate{headline}{}%
+    \begin{frame}[plain, c, noframenumbering]
+      \begin{tikzpicture}[remember picture, overlay]
+        \fill[cuhkpurple] (current page.south west) rectangle (current page.north east);
+        \fill[cuhkgold]   (current page.north west) rectangle ([yshift=-2pt] current page.north east);
+        % Section number
+        \node[text=cuhkgold, opacity=0.5, font=\fontsize{90}{96}\bfseries]
+             at ([yshift=0.3cm] current page.center)
+             {\insertsectionnumber};
+        % Section title
+        \node[color=white, font=\huge\bfseries, align=center]
+             at ([yshift=0.3cm] current page.center)
+             {\insertsectionhead};
+      \end{tikzpicture}
+    \end{frame}%
+  }%
+}
+
+% ---- Itemize / Enumerate ---------------------------------------------------
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{itemize subsubitem}{\textsquare}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertenumlabel.\insertsubenumlabel}
+\setbeamertemplate{enumerate subsubitem}{\insertenumlabel.\insertsubenumlabel.\insertsubsubenumlabel}
+
+% ---- Table of Contents ----------------------------------------------------
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}[subsections numbered]
+
+% ---- Convenience: Thank You Frame ------------------------------------------
+\newcommand{\thankyouframe}[2][]{%
+  {%
+    \setbeamertemplate{footline}{}%
+    \setbeamertemplate{headline}{}%
+    \begin{frame}[plain, c, noframenumbering]
+      \begin{tikzpicture}[remember picture, overlay]
+        \fill[cuhkpurple] (current page.south west) rectangle (current page.north east);
+      \end{tikzpicture}
+      \vspace*{0.15\paperheight}
+      \begin{center}
+        {\color{white}\Huge\bfseries Thank You} \\[1.0cm]
+        {\color{white}\Large Questions \& Discussion} \\[1.5cm]
+        {\color{white}\small #1}
+      \end{center}
+    \end{frame}%
+  }%
+}
+
+\endinput
